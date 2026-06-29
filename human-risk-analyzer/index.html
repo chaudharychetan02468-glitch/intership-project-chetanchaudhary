@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Risk Analyzer | BHC Studioz</title>
+  <meta name="description" content="Evaluate your personal cybersecurity behavior, calculate your threat index, and get custom recommendations to secure your digital presence.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- Ambient Particle Network Background Canvas -->
+  <canvas id="cyber-bg-canvas"></canvas>
+
+  <!-- App Header -->
+  <header>
+    <div class="logo" id="header-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-title">HUMAN RISK ANALYZER</span>
+        <span class="logo-subtitle">powered by BHC studioz</span>
+      </div>
+    </div>
+    <div class="status-badge">
+      <span class="status-indicator"></span>
+      <span>SECURE PORTAL</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main>
+    
+    <!-- 1. Intro Screen -->
+    <div id="intro-screen" class="glass-panel">
+      <div class="intro-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-activity">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+      </div>
+      <h1>Assess Your Cybersecurity Risk</h1>
+      <p>Cybercriminals target human behavior more than software flaws. Take this 10-question behavioral assessment to calculate your personal risk score and download an actionable defense plan.</p>
+      
+      <div class="form-container">
+        <div class="input-row">
+          <div class="input-group">
+            <label for="user-name">Your Name</label>
+            <input type="text" id="user-name" placeholder="John Doe" autocomplete="off" required>
+          </div>
+          <div class="input-group">
+            <label for="user-age">Your Age</label>
+            <input type="number" id="user-age" min="1" max="120" placeholder="25" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="form-error" id="form-error">Please enter a valid name and age to begin the audit.</div>
+      </div>
+
+      <button class="btn-cyber" id="btn-start">
+        <span>BEGIN SECURITY AUDIT</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 2. Quiz Screen -->
+    <div id="quiz-screen" class="glass-panel">
+      <div class="quiz-header">
+        <span class="category-tag" id="category-badge">Category</span>
+        <span class="progress-info" id="progress-text">01/10</span>
+      </div>
+      
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+
+      <div class="question-container">
+        <h2 class="question-text" id="question-title">Loading scenario...</h2>
+        <div class="options-list" id="options-container">
+          <!-- Dynamically populated options -->
+        </div>
+      </div>
+
+      <div class="quiz-navigation">
+        <button class="btn-secondary" id="btn-prev">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>PREVIOUS</span>
+        </button>
+        <button class="btn-cyber" id="btn-next" disabled>
+          <span id="btn-next-text">NEXT</span>
+          <span id="btn-next-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Results Screen -->
+    <div id="results-screen" class="glass-panel">
+      <h2 class="results-title" id="results-title">YOUR CYBER SECURITY PROFILE</h2>
+      <p class="results-subtitle" id="results-subtitle">Security Assessment Summary</p>
+      
+      <div class="results-grid">
+        
+        <!-- Left: Score Gauge & Radar -->
+        <div class="results-summary-card">
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 200 200">
+              <circle class="gauge-track" cx="100" cy="100" r="90" />
+              <circle class="gauge-fill" id="gauge-fill-circle" cx="100" cy="100" r="90" />
+            </svg>
+            <div class="gauge-center-text">
+              <span class="risk-number" id="risk-score-value">0</span>
+              <span class="risk-label">RISK INDEX</span>
+            </div>
+          </div>
+
+          <div class="risk-tier-badge" id="risk-tier-badge">LOW RISK</div>
+          <p class="results-description" id="risk-tier-description">Your digital habits are robust. Continue practicing high-vigilance protocols.</p>
+          
+          <!-- Radar Chart & Metrics visualization -->
+          <div class="chart-card">
+            <h3>Vulnerability Pillars</h3>
+            <div class="metrics-radar-container">
+              <div class="radar-wrapper">
+                <canvas id="radarChart" width="250" height="250"></canvas>
+              </div>
+              <div class="pillar-metrics" id="pillar-metrics-container">
+                <!-- Dynamically populated progress meters -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Identified Risks & Defense Action Plan -->
+        <div class="details-column">
+          <!-- Risks Section -->
+          <div class="details-card">
+            <h3>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Identified Vulnerabilities</span>
+            </h3>
+            <div class="risks-list" id="risks-list-container">
+              <!-- Dynamically populated risks -->
+            </div>
+          </div>
+
+          <!-- Recommendations Section -->
+          <div class="details-card">
+            <h3>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Defense Action Plan</span>
+            </h3>
+            <div class="recommendations-accordion" id="recommendations-container">
+              <!-- Dynamically populated recommendations -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Results footer controls -->
+        <div class="results-footer">
+          <div class="footer-buttons-row">
+            <button class="btn-secondary" id="btn-restart">
+              <span>RETAKE ASSESSMENT</span>
+            </button>
+            <button class="btn-cyber" id="btn-download" style="margin-left: 1rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-download">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>DOWNLOAD PROTECTED PDF</span>
+            </button>
+          </div>
+          <div class="pdf-encryption-note">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>To open the encrypted PDF, please enter your given age.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- App Footer -->
+  <footer>
+    <p>&copy; 2026 Human Risk Analyzer. Encrypted Client-Side Application.</p>
+  </footer>
+
+  <!-- Logic script -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

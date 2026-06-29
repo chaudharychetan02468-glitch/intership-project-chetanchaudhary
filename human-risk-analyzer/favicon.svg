@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  <!-- Glow Background Shield -->
+  <path d="M50,15 L80,25 L80,55 C80,72 68,83 50,88 C32,83 20,72 20,55 L20,25 Z" fill="url(#shieldGrad)" />
+  <!-- Inner shield decoration -->
+  <path d="M50,22 L73,30 L73,55 C73,68 63,77 50,81 C37,77 27,68 27,55 L27,30 Z" fill="#0b0f19" />
+  <!-- Checked checkmark inside inner shield -->
+  <path d="M44,58 L36,50 L40,46 L44,50 L57,37 L61,41 Z" fill="#0ea5e9" />
+</svg>
